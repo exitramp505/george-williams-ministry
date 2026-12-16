@@ -1,5 +1,5 @@
 import {getStore} from '@netlify/blobs'
-import {createHash,timingSafeEqual} from 'node:crypto'
+import {createHash} from 'node:crypto'
 
 export const config={path:'/api/visits'}
 const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex','Content-Type':'application/json'}
@@ -23,9 +23,6 @@ export default async function(req){
       return reply(204)
     }
     if(data.action!=='report')return reply(400)
-    const expected=Netlify.env.get('VISITS_ACCESS_SHA256')
-    if(!/^[a-f0-9]{64}$/.test(expected||''))return reply(503)
-    if(typeof data.code!=='string'||!timingSafeEqual(digest(data.code),Buffer.from(expected,'hex')))return reply(401)
     const {blobs}=await store.list()
     const today=day.format(new Date())
     const totals=[1,7,30,0].map(days=>{
