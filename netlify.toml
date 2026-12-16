@@ -1,6 +1,6 @@
 [build]
   publish = "public"
-  command = "mkdir -p public && cp -R assets admin index.html visits.js public/ && for f in robots.txt _headers _redirects favicon.ico 404.html; do if test -f $f; then cp $f public/; fi; done"
+  command = "mkdir -p public && cp -R assets admin links index.html visits.js public/ && for f in robots.txt _headers _redirects favicon.ico 404.html; do if test -f $f; then cp $f public/; fi; done"
 
 [[headers]]
   for = "/*"
